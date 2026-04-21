@@ -6,16 +6,50 @@
   @include fade-in;
 }
 
+.summary-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
 .summary-title {
   font-size: 1rem;
   font-weight: 600;
-  margin-bottom: 1rem;
   display: flex;
   align-items: center;
   gap: 0.5rem;
 
   &-icon {
     font-size: 1rem;
+  }
+}
+
+.view-toggle {
+  display: flex;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: $radius-sm;
+  padding: 0.125rem;
+}
+
+.toggle-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: calc(#{$radius-sm} - 0.125rem);
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover {
+    color: var(--text-primary);
+  }
+
+  &.active {
+    background: rgba(255, 255, 255, 0.08); // Slight illumination
+    color: var(--text-primary);
+    box-shadow: var(--shadow-sm);
   }
 }
 
@@ -105,5 +139,31 @@
     font-size: 0.7rem;
     color: var(--text-muted);
     margin-top: 0.25rem;
+  }
+}
+
+// Chart Tooltip
+.chart-tooltip {
+  @include glass-card;
+  padding: 0.75rem;
+  background: rgba(17, 24, 39, 0.9);
+  
+  .tooltip-category {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+  }
+  
+  .tooltip-amount {
+    font-size: 0.8rem;
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+  
+  .tooltip-percentage {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    margin-top: 0.125rem;
   }
 }

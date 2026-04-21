@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { CreateExpensePayload, EXPENSE_CATEGORIES } from "../../types/expense";
 import { currencyToPaise, toInputDate } from "../../utils/format";
 import "./ExpenseForm.scss";

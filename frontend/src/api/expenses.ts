@@ -7,7 +7,7 @@ import { ApiResponse, CreateExpensePayload, Expense } from "../types/expense";
  * All requests go through the Vite proxy in dev, or the same origin in production.
  */
 
-const API_BASE = "/expenses";
+const API_BASE = "https://finnomo-assignment.onrender.com/expenses";
 
 /**
  * Fetch wrapper with timeout and structured error handling.
