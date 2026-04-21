@@ -1,0 +1,228 @@
+@use 'sass:list';
+@use '../../styles/variables' as *;
+
+// ========================================
+// Table Container
+// ========================================
+.table-container {
+  @include glass-card;
+  overflow-y: auto;
+  max-height: calc(100vh - 12rem);
+  @include fade-in;
+
+  // Custom scrollbar for webkit
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+}
+
+.expense-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  thead {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(17, 24, 39, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 1px 0 var(--border-color);
+  }
+
+  th {
+    padding: 0.875rem 1.25rem;
+    text-align: left;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  td {
+    padding: 0.875rem 1.25rem;
+    font-size: 0.875rem;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-secondary);
+  }
+}
+
+.sortable-header {
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: var(--text-primary);
+  }
+}
+
+.expense-row {
+  transition: background 0.15s ease;
+  animation: fadeIn 0.3s ease-out;
+  animation-fill-mode: backwards;
+
+  &:hover {
+    background: var(--bg-glass);
+  }
+
+  &:last-child td {
+    border-bottom: none;
+  }
+
+  // Stagger row animations
+  @for $i from 1 through 8 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{$i * 0.02}s;
+    }
+  }
+}
+
+.date-cell {
+  color: var(--text-primary);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.description-cell {
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.amount-col {
+  text-align: right;
+}
+
+.amount-cell {
+  text-align: right;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+// ========================================
+// Category Badges
+// ========================================
+.category-badge {
+  display: inline-block;
+  padding: 0.25rem 0.625rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+$badge-colors: (
+  "blue": (var(--badge-blue), var(--badge-blue-text)),
+  "purple": (var(--badge-purple), var(--badge-purple-text)),
+  "green": (var(--badge-green), var(--badge-green-text)),
+  "orange": (var(--badge-orange), var(--badge-orange-text)),
+  "pink": (var(--badge-pink), var(--badge-pink-text)),
+  "teal": (var(--badge-teal), var(--badge-teal-text)),
+  "amber": (var(--badge-amber), var(--badge-amber-text)),
+  "indigo": (var(--badge-indigo), var(--badge-indigo-text)),
+  "rose": (var(--badge-rose), var(--badge-rose-text)),
+  "cyan": (var(--badge-cyan), var(--badge-cyan-text)),
+);
+
+@each $name, $colors in $badge-colors {
+  .category-#{$name} {
+    background: list.nth($colors, 1);
+    color: list.nth($colors, 2);
+  }
+}
+
+// ========================================
+// Skeleton Loading
+// ========================================
+.skeleton-table {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.skeleton-row {
+  display: flex;
+  gap: 1rem;
+  padding: 0.5rem 0.25rem;
+}
+
+.skeleton-cell {
+  height: 18px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: $radius-sm;
+  flex: 1;
+
+  &:first-child { flex: 0.7; }
+  &:last-child { flex: 0.5; }
+}
+
+.skeleton-animate {
+  animation: shimmer 1.5s infinite;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.03) 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  background-size: 200% 100%;
+}
+
+// ========================================
+// Empty State
+// ========================================
+.empty-state {
+  text-align: center;
+  padding: 3rem 2rem;
+  @include glass-card;
+  @include fade-in;
+
+  &-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  &-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+
+  &-text {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+  }
+}
+
+// ========================================
+// Responsive
+// ========================================
+@media (max-width: $breakpoint-mobile) {
+  .expense-table {
+    th, td {
+      padding: 0.625rem 0.75rem;
+      font-size: 0.8rem;
+    }
+  }
+
+  .description-cell {
+    max-width: 120px;
+  }
+}

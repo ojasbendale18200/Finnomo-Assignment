@@ -1,0 +1,246 @@
+@use './styles/variables' as *;
+
+// ========================================
+// App Layout
+// ========================================
+.app {
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+// Floating gradient background decorations
+.bg-decoration {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.4;
+  pointer-events: none;
+  z-index: 0;
+
+  &-1 {
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.15), transparent);
+    top: -200px;
+    right: -200px;
+    animation: float 20s ease-in-out infinite;
+  }
+
+  &-2 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.1), transparent);
+    bottom: -150px;
+    left: -150px;
+    animation: float 25s ease-in-out infinite reverse;
+  }
+}
+
+// ========================================
+// Header
+// ========================================
+.app-header {
+  position: relative;
+  z-index: 1;
+  padding: 1.25rem 2rem 1rem;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px);
+}
+
+.header-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.app-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.title-icon {
+  font-size: 1.5rem;
+}
+
+.app-subtitle {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+}
+
+.total-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  background: var(--accent-gradient);
+  padding: 1rem 1.5rem;
+  border-radius: $radius-lg;
+  box-shadow: var(--shadow-glow);
+  @include fade-in(0.5s);
+}
+
+.total-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.85;
+}
+
+.total-amount {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.total-count {
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+// ========================================
+// Notification Banners (shared structure)
+// ========================================
+%notification-banner {
+  position: relative;
+  z-index: 1;
+  max-width: 1400px;
+  margin: 1rem auto 0;
+  padding: 0.75rem 1rem;
+  border-radius: $radius-md;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  animation: slideDown 0.3s ease-out;
+}
+
+%dismiss-button {
+  margin-left: auto;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem;
+  font-size: 1rem;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+.error-banner {
+  @extend %notification-banner;
+  background: var(--error-bg);
+  border: 1px solid var(--error-border);
+  color: #fca5a5;
+}
+
+.error-icon {
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.error-dismiss {
+  @extend %dismiss-button;
+  color: #fca5a5;
+}
+
+.success-banner {
+  @extend %notification-banner;
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  color: #86efac;
+}
+
+.success-icon {
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.success-dismiss {
+  @extend %dismiss-button;
+  color: #86efac;
+}
+
+// ========================================
+// Main Layout (2-column grid)
+// ========================================
+.app-main {
+  position: relative;
+  z-index: 1;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1.25rem 2rem 3rem;
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  position: sticky;
+  top: 1.5rem;
+}
+
+.content {
+  min-width: 0;
+}
+
+.content-header {
+  margin-bottom: 1rem;
+}
+
+.content-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+// ========================================
+// Responsive
+// ========================================
+@media (max-width: $breakpoint-tablet) {
+  .app-main {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+
+  .sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: $breakpoint-mobile) {
+  .app-header {
+    padding: 1.25rem 1rem;
+  }
+
+  .header-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .total-card {
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .app-main {
+    padding: 1rem;
+  }
+}
