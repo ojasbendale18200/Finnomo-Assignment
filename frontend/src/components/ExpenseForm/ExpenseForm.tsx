@@ -104,10 +104,14 @@ export function ExpenseForm({ onSubmit, isSubmitting }: ExpenseFormProps) {
               }}
               disabled={isSubmitting}
               className={validationErrors.amount ? "input-error" : ""}
+              aria-invalid={!!validationErrors.amount}
+              aria-describedby={validationErrors.amount ? "amount-error" : undefined}
             />
           </div>
           {validationErrors.amount && (
-            <span className="error-text">{validationErrors.amount}</span>
+            <span id="amount-error" className="error-text" role="alert">
+              {validationErrors.amount}
+            </span>
           )}
         </div>
 
@@ -123,6 +127,8 @@ export function ExpenseForm({ onSubmit, isSubmitting }: ExpenseFormProps) {
             }}
             disabled={isSubmitting}
             className={validationErrors.category ? "input-error" : ""}
+            aria-invalid={!!validationErrors.category}
+            aria-describedby={validationErrors.category ? "category-error" : undefined}
           >
             <option value="">Select category</option>
             {EXPENSE_CATEGORIES.map((cat) => (
@@ -132,7 +138,9 @@ export function ExpenseForm({ onSubmit, isSubmitting }: ExpenseFormProps) {
             ))}
           </select>
           {validationErrors.category && (
-            <span className="error-text">{validationErrors.category}</span>
+            <span id="category-error" className="error-text" role="alert">
+              {validationErrors.category}
+            </span>
           )}
         </div>
 
@@ -153,9 +161,13 @@ export function ExpenseForm({ onSubmit, isSubmitting }: ExpenseFormProps) {
             }}
             disabled={isSubmitting}
             className={validationErrors.description ? "input-error" : ""}
+            aria-invalid={!!validationErrors.description}
+            aria-describedby={validationErrors.description ? "description-error" : undefined}
           />
           {validationErrors.description && (
-            <span className="error-text">{validationErrors.description}</span>
+            <span id="description-error" className="error-text" role="alert">
+              {validationErrors.description}
+            </span>
           )}
         </div>
 
@@ -172,9 +184,13 @@ export function ExpenseForm({ onSubmit, isSubmitting }: ExpenseFormProps) {
             }}
             disabled={isSubmitting}
             className={validationErrors.date ? "input-error" : ""}
+            aria-invalid={!!validationErrors.date}
+            aria-describedby={validationErrors.date ? "date-error" : undefined}
           />
           {validationErrors.date && (
-            <span className="error-text">{validationErrors.date}</span>
+            <span id="date-error" className="error-text" role="alert">
+              {validationErrors.date}
+            </span>
           )}
         </div>
       </div>
@@ -184,6 +200,7 @@ export function ExpenseForm({ onSubmit, isSubmitting }: ExpenseFormProps) {
         className="submit-btn"
         disabled={isSubmitting}
         id="submit-expense-btn"
+        aria-busy={isSubmitting}
       >
         {isSubmitting ? (
           <>

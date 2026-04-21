@@ -61,29 +61,29 @@ function App() {
         </div>
       </header>
 
-      {/* Success toast — auto-dismisses after 3s */}
-      {successMessage && (
-        <div className="success-banner" id="success-banner">
-          <span className="success-icon">✅</span>
-          <span>{successMessage}</span>
-          <button className="success-dismiss" onClick={clearSuccess}>
-            ✕
-          </button>
-        </div>
-      )}
-
       {/* Error banner */}
       {error && (
-        <div className="error-banner" id="error-banner">
+        <div className="error-banner" role="alert" aria-live="assertive">
           <span className="error-icon">⚠️</span>
           <span>{error}</span>
-          <button className="error-dismiss" onClick={clearError}>
+          <button className="error-dismiss" onClick={clearError} aria-label="Dismiss error">
             ✕
           </button>
         </div>
       )}
 
-      <main className="app-main">
+      {/* Success toast — auto-dismisses after 3s */}
+      {successMessage && (
+        <div className="success-banner" role="status" aria-live="polite">
+          <span className="success-icon">✨</span>
+          <span>{successMessage}</span>
+          <button className="success-dismiss" onClick={clearSuccess} aria-label="Dismiss success message">
+            ✕
+          </button>
+        </div>
+      )}
+
+      <main className="app-main" role="main">
         <div className="sidebar">
           <ExpenseForm onSubmit={addExpense} isSubmitting={creating} />
           <CategorySummary
@@ -92,7 +92,7 @@ function App() {
           />
         </div>
 
-        <div className="content">
+        <section className="content">
           <div className="content-header">
             <h2 className="content-title">Expenses</h2>
             <CategoryFilter
@@ -110,7 +110,7 @@ function App() {
               )
             }
           />
-        </div>
+        </section>
       </main>
     </div>
   );

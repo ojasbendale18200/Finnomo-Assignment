@@ -70,11 +70,12 @@ export function CategorySummary({ summary, totalAmount }: CategorySummaryProps) 
           Spending Breakdown
         </h3>
         
-        <div className="view-toggle">
+        <div className="view-toggle" role="group" aria-label="Toggle breakdown view">
           <button 
             className={`toggle-btn ${viewMode === 'list' ? 'active' : ''}`}
             onClick={() => setViewMode('list')}
             type="button"
+            aria-pressed={viewMode === 'list'}
           >
             List
           </button>
@@ -82,6 +83,7 @@ export function CategorySummary({ summary, totalAmount }: CategorySummaryProps) 
             className={`toggle-btn ${viewMode === 'chart' ? 'active' : ''}`}
             onClick={() => setViewMode('chart')}
             type="button"
+            aria-pressed={viewMode === 'chart'}
           >
             Chart
           </button>
@@ -94,21 +96,21 @@ export function CategorySummary({ summary, totalAmount }: CategorySummaryProps) 
             const percentage = totalAmount > 0 ? (total / totalAmount) * 100 : 0;
             return (
               <div key={category} className="summary-item">
-                <div className="summary-item-header">
+                <div className="summary-item-header" aria-label={`${category}: ${paiseToCurrency(total)}`}>
                   <span className="summary-category">{category}</span>
                   <span className="summary-amount">{paiseToCurrency(total)}</span>
                 </div>
-                <div className="summary-bar-track">
+                <div className="summary-bar-track" aria-hidden="true">
                   <div
                     className="summary-bar-fill"
                     style={{ width: `${percentage}%` }}
                   />
                 </div>
-                <div className="summary-meta">
-                  <span className="summary-count">
+                <div className="summary-meta" aria-label={`${count} expenses, ${percentage.toFixed(1)} percent`}>
+                  <span className="summary-count" aria-hidden="true">
                     {count} {count === 1 ? "expense" : "expenses"}
                   </span>
-                  <span className="summary-percentage">
+                  <span className="summary-percentage" aria-hidden="true">
                     {percentage.toFixed(1)}%
                   </span>
                 </div>

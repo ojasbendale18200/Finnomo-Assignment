@@ -12,10 +12,11 @@ interface CategoryFilterProps {
  */
 export function CategoryFilter({ value, onChange }: CategoryFilterProps) {
   return (
-    <div className="category-filter" id="category-filter">
+    <div className="category-filter" id="category-filter" role="group" aria-label="Filter expenses by category">
       <button
         className={`filter-chip ${value === "" ? "active" : ""}`}
         onClick={() => onChange("")}
+        aria-pressed={value === ""}
       >
         All
       </button>
@@ -24,6 +25,7 @@ export function CategoryFilter({ value, onChange }: CategoryFilterProps) {
           key={cat}
           className={`filter-chip ${value === cat ? "active" : ""}`}
           onClick={() => onChange(value === cat ? "" : cat)}
+          aria-pressed={value === cat}
         >
           {cat}
         </button>
